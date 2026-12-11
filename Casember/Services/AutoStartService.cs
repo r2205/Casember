@@ -61,7 +61,7 @@ public static class AutoStartService
     private static string NormalizedExePath()
     {
         // Prefer the .exe path (Process.MainModule); fall back to the runtime's
-        // exe location which is usually the same on net8.0-windows.
+        // exe location which is usually the same on net10.0-windows.
         var mainModule = Process.GetCurrentProcess().MainModule?.FileName;
         return Path.GetFullPath(mainModule ?? Environment.ProcessPath ?? "");
     }
