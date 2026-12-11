@@ -30,7 +30,7 @@ If you just want the simple no-GUI version, check out the `v1.0-cli` tag
 ## Requirements
 
 - Windows 10 or 11 x64
-- [.NET 8 SDK](https://dotnet.microsoft.com/download) (to build from source)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download) (to build from source)
 - [HWiNFO64](https://www.hwinfo.com/) running, with **Settings → Safety →
   Enable Shared Memory Support** ticked. (Shared memory is time-limited on the
   free edition; unlimited on HWiNFO64 Pro.)
@@ -43,7 +43,7 @@ If you just want the simple no-GUI version, check out the `v1.0-cli` tag
 dotnet build -c Release
 ```
 
-The output exe is in `Casember\bin\Release\net8.0-windows\`.
+The output exe is in `Casember\bin\Release\net10.0-windows\`.
 
 To produce a single self-contained exe:
 
