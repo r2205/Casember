@@ -169,6 +169,8 @@ public sealed class MonitorService : IDisposable
                 lastError = $"Antec Flux Pro display not found (VID=0x{AntecDisplay.VendorId:X4}, PID=0x{AntecDisplay.ProductId:X4}).";
             }
 
+            lastError ??= MissingSensorError("CPU", cfg.Cpu, cpu) ?? MissingSensorError("GPU", cfg.Gpu, gpu);
+
             CheckAlerts(cfg, cpu.Value, gpu.Value);
 
             if (cfg.Verbose)
@@ -232,6 +234,14 @@ public sealed class MonitorService : IDisposable
         ct.WaitHandle.WaitOne(ms);
         return ms;
     }
+
+    /// <summary>A slot tied to a device shows dashes if HWiNFO stops listing
+    /// it (a new HWiNFO version may rename devices), so say why. Kept short:
+    /// it also goes in the tray tooltip, which Windows cuts off.</summary>
+    private static string? MissingSensorError(string slotName, SlotConfig slot, SensorResolver.Resolved resolved) =>
+        resolved.Value is null && !string.IsNullOrEmpty(slot.SensorName)
+            ? $"{slotName} sensor not found in HWiNFO. Pick it again in settings."
+            : null;
 
     private static string Format(double? v) => v is null ? "--" : v.Value.ToString("F1");
 

@@ -88,7 +88,10 @@ You can then delete the old `AntecCaseDisplay.exe`.
 - **CPU / GPU display slot** — for each of the two slots:
   - *Sensor type*: Temperature, Fan, Clock, Usage, Power, ...
   - *Sensor*: live drop-down of every matching sensor HWiNFO is currently
-    reporting. Picking one auto-fills the regex below.
+    reporting, listed as device › reading. Picking one auto-fills the device
+    and regex below.
+  - *Device*: HWiNFO's exact device name; only that device's readings are
+    used. Blank matches every device.
   - *Pattern (regex)*: edit by hand to match multiple sensors (e.g. all CPU
     core temps).
   - *Aggregation*: Average / Max / Min / First — how to combine multiple
@@ -182,9 +185,19 @@ renaming a sensor inside HWiNFO doesn't break a tile.
 
 Open settings, choose `Temperature` in the sensor-type drop-down, then the
 sensor drop-down lists every temperature sensor HWiNFO is reporting (e.g.
-`CPU (Tctl/Tdie)`, `GPU Temperature`, `GPU Hot Spot`, `CPU CCD1 (Tdie)`, ...).
-Pick one and the regex below is filled in automatically. To match several
-sensors and average them, edit the regex by hand, e.g. `^Core \d+`.
+`CPU (Tctl/Tdie)`, `GPU Temperature`, `GPU Hot Spot`, `CPU CCD1 (Tdie)`, ...)
+with the device it belongs to. Pick one and the device and regex below are
+filled in automatically. To match several sensors and average them, edit the
+regex by hand, e.g. `^Core \d+`.
+
+If the display doesn't match your other tools, check that **Device** isn't
+blank. Different devices can use the same reading name: with a graphics card
+and a CPU that has integrated graphics, HWiNFO lists two `GPU Temperature`
+readings, and a slot with no device set averages them.
+
+If a slot shows dashes and the settings window says its sensor wasn't found,
+HWiNFO has probably renamed the device (e.g. after an update): pick the sensor
+again.
 
 ### Elevation
 

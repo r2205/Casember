@@ -74,7 +74,11 @@ public sealed class HwInfoReader : IDisposable
         string Unit,
         double Value,
         double Min,
-        double Max);
+        double Max)
+    {
+        /// <summary>Device and reading, e.g. "GPU [#0]: NVIDIA GeForce RTX 4080 › GPU Temperature".</summary>
+        public string DisplaySource => $"{SensorName} › {OriginalName}";
+    }
 
     private MemoryMappedFile? _mmf;
 

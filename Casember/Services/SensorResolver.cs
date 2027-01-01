@@ -4,8 +4,8 @@ namespace Casember.Services;
 
 /// <summary>
 /// Resolves a SlotConfig against a snapshot of HWiNFO readings: filters by
-/// type, matches the regex (anywhere in OriginalName or UserName), aggregates
-/// the matched values, applies the scale.
+/// type and device, matches the regex (anywhere in OriginalName or UserName),
+/// aggregates the matched values, applies the scale.
 /// </summary>
 public static class SensorResolver
 {
@@ -33,11 +33,14 @@ public static class SensorResolver
         foreach (var r in readings)
         {
             if (r.Type != slot.SensorType) continue;
+            // Reading names repeat across devices: a graphics card and the
+            // CPU's integrated graphics both report a "GPU Temperature".
+            if (!string.IsNullOrEmpty(slot.SensorName) && r.SensorName != slot.SensorName) continue;
             if (regex.IsMatch(r.OriginalName) || (r.UserName.Length > 0 && regex.IsMatch(r.UserName)))
             {
                 if (!double.IsNaN(r.Value) && !double.IsInfinity(r.Value))
                 {
-                    matches.Add((r.Value, r.OriginalName));
+                    matches.Add((r.Value, r.DisplaySource));
                 }
             }
         }

@@ -25,6 +25,11 @@ public sealed class SlotConfig
     [JsonPropertyName("sensorType")]
     public HwInfoReader.SensorType SensorType { get; set; } = HwInfoReader.SensorType.Temperature;
 
+    /// <summary>HWiNFO's original device name, e.g. "dGPU [#0]: NVIDIA GeForce RTX 4080".
+    /// Exact match; blank matches every device.</summary>
+    [JsonPropertyName("sensor")]
+    public string SensorName { get; set; } = "";
+
     /// <summary>Case-insensitive regex matched against OriginalName / UserName. May match multiple sensors.</summary>
     [JsonPropertyName("namePattern")]
     public string NamePattern { get; set; } = "";
@@ -189,6 +194,12 @@ public sealed class DashboardConfig
 
 public sealed class Config
 {
+    /// <summary>The GPU default from when it averaged the hot spot in with
+    /// the core temperature, which read higher than other tools.</summary>
+    private const string LegacyDefaultGpuPattern = @"^GPU Temperature$|^GPU$|^GPU Core$|^GPU Hot Spot$";
+
+    private const string DefaultGpuPattern = @"^GPU Temperature$|^GPU$|^GPU Core$";
+
     [JsonPropertyName("cpu")]
     public SlotConfig Cpu { get; set; } = new()
     {
@@ -202,7 +213,7 @@ public sealed class Config
     public SlotConfig Gpu { get; set; } = new()
     {
         SensorType = HwInfoReader.SensorType.Temperature,
-        NamePattern = @"^GPU Temperature$|^GPU$|^GPU Core$|^GPU Hot Spot$",
+        NamePattern = DefaultGpuPattern,
         Aggregation = SensorAggregation.Average,
         AlertThreshold = 85.0,
     };
@@ -354,6 +365,13 @@ public sealed class Config
         loaded.Dashboard ??= new DashboardConfig();
         loaded.Dashboard.Items ??= new List<DashboardItem>();
         loaded.Dashboard.HardwareColors ??= HardwareCategories.DefaultColors();
+
+        // Still the old default, so follow the new one.
+        if (loaded.Gpu.NamePattern == LegacyDefaultGpuPattern &&
+            loaded.Gpu.Aggregation == SensorAggregation.Average)
+        {
+            loaded.Gpu.NamePattern = DefaultGpuPattern;
+        }
 
         // Migrate the v1 flat schema (cpuSensorPattern / gpuSensorPattern) so
         // upgrading from the CLI build doesn't lose user-tuned regexes.
