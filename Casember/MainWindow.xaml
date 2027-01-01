@@ -71,6 +71,7 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
 
                         <Label Grid.Row="0" Grid.Column="0" Content="Sensor type:"/>
@@ -81,25 +82,32 @@
                         <ComboBox Grid.Row="1" Grid.Column="1" x:Name="CpuSensorCombo"
                                   IsEditable="False" SelectionChanged="OnCpuSensorPicked"/>
 
-                        <Label Grid.Row="2" Grid.Column="0" Content="Pattern (regex):"/>
+                        <Label Grid.Row="2" Grid.Column="0" Content="Device:"/>
                         <StackPanel Grid.Row="2" Grid.Column="1">
+                            <TextBox x:Name="CpuDeviceBox"/>
+                            <TextBlock Style="{StaticResource HintText}"
+                                       Text="Picking a sensor above fills this in, so a same-named reading on another device isn't mixed in. Blank matches every device."/>
+                        </StackPanel>
+
+                        <Label Grid.Row="3" Grid.Column="0" Content="Pattern (regex):"/>
+                        <StackPanel Grid.Row="3" Grid.Column="1">
                             <TextBox x:Name="CpuPatternBox" />
                             <TextBlock Style="{StaticResource HintText}"
                                        Text="Picking a sensor above fills this in. Edit to match multiple sensors. Case-insensitive regex matched against OriginalName / UserName."/>
                         </StackPanel>
 
-                        <Label Grid.Row="3" Grid.Column="0" Content="Aggregation:"/>
-                        <ComboBox Grid.Row="3" Grid.Column="1" x:Name="CpuAggCombo"/>
+                        <Label Grid.Row="4" Grid.Column="0" Content="Aggregation:"/>
+                        <ComboBox Grid.Row="4" Grid.Column="1" x:Name="CpuAggCombo"/>
 
-                        <Label Grid.Row="4" Grid.Column="0" Content="Scale:"/>
-                        <StackPanel Grid.Row="4" Grid.Column="1">
+                        <Label Grid.Row="5" Grid.Column="0" Content="Scale:"/>
+                        <StackPanel Grid.Row="5" Grid.Column="1">
                             <TextBox x:Name="CpuScaleBox"/>
                             <TextBlock Style="{StaticResource HintText}"
                                        Text="Multiplier applied to the value before sending. Use 0.01 to fit RPM into 0-99 range, 1 for plain temperatures."/>
                         </StackPanel>
 
-                        <Label Grid.Row="5" Grid.Column="0" Content="Alert above (°C):"/>
-                        <StackPanel Grid.Row="5" Grid.Column="1">
+                        <Label Grid.Row="6" Grid.Column="0" Content="Alert above (°C):"/>
+                        <StackPanel Grid.Row="6" Grid.Column="1">
                             <TextBox x:Name="CpuAlertBox"/>
                             <TextBlock Style="{StaticResource HintText}"
                                        Text="Leave blank to disable. A tray notification fires when the value exceeds this for the slot."/>
@@ -121,6 +129,7 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
 
                         <Label Grid.Row="0" Grid.Column="0" Content="Sensor type:"/>
@@ -131,17 +140,20 @@
                         <ComboBox Grid.Row="1" Grid.Column="1" x:Name="GpuSensorCombo"
                                   IsEditable="False" SelectionChanged="OnGpuSensorPicked"/>
 
-                        <Label Grid.Row="2" Grid.Column="0" Content="Pattern (regex):"/>
-                        <TextBox Grid.Row="2" Grid.Column="1" x:Name="GpuPatternBox"/>
+                        <Label Grid.Row="2" Grid.Column="0" Content="Device:"/>
+                        <TextBox Grid.Row="2" Grid.Column="1" x:Name="GpuDeviceBox"/>
 
-                        <Label Grid.Row="3" Grid.Column="0" Content="Aggregation:"/>
-                        <ComboBox Grid.Row="3" Grid.Column="1" x:Name="GpuAggCombo"/>
+                        <Label Grid.Row="3" Grid.Column="0" Content="Pattern (regex):"/>
+                        <TextBox Grid.Row="3" Grid.Column="1" x:Name="GpuPatternBox"/>
 
-                        <Label Grid.Row="4" Grid.Column="0" Content="Scale:"/>
-                        <TextBox Grid.Row="4" Grid.Column="1" x:Name="GpuScaleBox"/>
+                        <Label Grid.Row="4" Grid.Column="0" Content="Aggregation:"/>
+                        <ComboBox Grid.Row="4" Grid.Column="1" x:Name="GpuAggCombo"/>
 
-                        <Label Grid.Row="5" Grid.Column="0" Content="Alert above (°C):"/>
-                        <TextBox Grid.Row="5" Grid.Column="1" x:Name="GpuAlertBox"/>
+                        <Label Grid.Row="5" Grid.Column="0" Content="Scale:"/>
+                        <TextBox Grid.Row="5" Grid.Column="1" x:Name="GpuScaleBox"/>
+
+                        <Label Grid.Row="6" Grid.Column="0" Content="Alert above (°C):"/>
+                        <TextBox Grid.Row="6" Grid.Column="1" x:Name="GpuAlertBox"/>
                     </Grid>
                 </GroupBox>
 

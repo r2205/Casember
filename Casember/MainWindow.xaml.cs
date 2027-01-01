@@ -86,12 +86,14 @@ public partial class MainWindow : Window
         try
         {
             CpuTypeCombo.SelectedItem  = _editing.Cpu.SensorType;
+            CpuDeviceBox.Text          = _editing.Cpu.SensorName;
             CpuPatternBox.Text         = _editing.Cpu.NamePattern;
             CpuAggCombo.SelectedItem   = _editing.Cpu.Aggregation;
             CpuScaleBox.Text           = _editing.Cpu.Scale.ToString(CultureInfo.InvariantCulture);
             CpuAlertBox.Text           = _editing.Cpu.AlertThreshold?.ToString(CultureInfo.InvariantCulture) ?? "";
 
             GpuTypeCombo.SelectedItem  = _editing.Gpu.SensorType;
+            GpuDeviceBox.Text          = _editing.Gpu.SensorName;
             GpuPatternBox.Text         = _editing.Gpu.NamePattern;
             GpuAggCombo.SelectedItem   = _editing.Gpu.Aggregation;
             GpuScaleBox.Text           = _editing.Gpu.Scale.ToString(CultureInfo.InvariantCulture);
@@ -166,20 +168,21 @@ public partial class MainWindow : Window
         _suppressUiEvents = true;
         try
         {
-            var prevText = (combo.SelectedItem as HwInfoReader.Reading?)?.OriginalName;
+            var previous = combo.SelectedItem as HwInfoReader.Reading?;
             combo.Items.Clear();
             foreach (var r in _lastReadings)
             {
                 if (r.Type != type) continue;
                 combo.Items.Add(r);
             }
-            combo.DisplayMemberPath = nameof(HwInfoReader.Reading.OriginalName);
+            combo.DisplayMemberPath = nameof(HwInfoReader.Reading.DisplaySource);
 
-            if (prevText is not null)
+            if (previous is { } p)
             {
                 for (int i = 0; i < combo.Items.Count; i++)
                 {
-                    if (((HwInfoReader.Reading)combo.Items[i]!).OriginalName == prevText)
+                    var r = (HwInfoReader.Reading)combo.Items[i]!;
+                    if (r.SensorName == p.SensorName && r.OriginalName == p.OriginalName)
                     {
                         combo.SelectedIndex = i;
                         break;
@@ -399,6 +402,7 @@ public partial class MainWindow : Window
         if (_suppressUiEvents) return;
         if (CpuSensorCombo.SelectedItem is HwInfoReader.Reading r)
         {
+            CpuDeviceBox.Text = r.SensorName;
             CpuPatternBox.Text = "^" + System.Text.RegularExpressions.Regex.Escape(r.OriginalName) + "$";
         }
     }
@@ -408,6 +412,7 @@ public partial class MainWindow : Window
         if (_suppressUiEvents) return;
         if (GpuSensorCombo.SelectedItem is HwInfoReader.Reading r)
         {
+            GpuDeviceBox.Text = r.SensorName;
             GpuPatternBox.Text = "^" + System.Text.RegularExpressions.Regex.Escape(r.OriginalName) + "$";
         }
     }
@@ -491,12 +496,14 @@ public partial class MainWindow : Window
         try
         {
             _editing.Cpu.SensorType   = (HwInfoReader.SensorType)CpuTypeCombo.SelectedItem!;
+            _editing.Cpu.SensorName   = CpuDeviceBox.Text.Trim();
             _editing.Cpu.NamePattern  = CpuPatternBox.Text.Trim();
             _editing.Cpu.Aggregation  = (SensorAggregation)CpuAggCombo.SelectedItem!;
             _editing.Cpu.Scale        = ParseDouble(CpuScaleBox.Text, 1.0);
             _editing.Cpu.AlertThreshold = ParseNullableDouble(CpuAlertBox.Text);
 
             _editing.Gpu.SensorType   = (HwInfoReader.SensorType)GpuTypeCombo.SelectedItem!;
+            _editing.Gpu.SensorName   = GpuDeviceBox.Text.Trim();
             _editing.Gpu.NamePattern  = GpuPatternBox.Text.Trim();
             _editing.Gpu.Aggregation  = (SensorAggregation)GpuAggCombo.SelectedItem!;
             _editing.Gpu.Scale        = ParseDouble(GpuScaleBox.Text, 1.0);
